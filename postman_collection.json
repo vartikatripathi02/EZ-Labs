@@ -1,0 +1,41 @@
+{
+  "info": {
+    "_postman_id": "0e93e5d8-d3b0-48e1-9242-bc0958ff8c3c",
+    "name": "Contact Form API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "This collection defines the POST request used by the Contact Form React app."
+  },
+  "item": [
+    {
+      "name": "Submit Contact Form",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Amit\",\n    \"email\": \"hsatyamrav@gmail.com\",\n    \"phone\": \"908765498\",\n    \"message\": \"kijhgcgj\"\n}"
+        },
+        "url": {
+          "raw": "https://vernanbackend.ezlab.in/api/contact-us/",
+          "protocol": "https",
+          "host": [
+            "vernanbackend",
+            "ezlab",
+            "in"
+          ],
+          "path": [
+            "api",
+            "contact-us",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

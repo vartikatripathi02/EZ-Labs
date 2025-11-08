@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Form Assignment</title>
+    <!-- Import React and ReactDOM from local copies.  These UMD builds were copied from the Jupyter
+         environment so the application can run without network access. -->
+    <script src="lib/react.production.min.js"></script>
+    <script src="lib/react-dom.production.min.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-brand">V Films</div>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="hero" class="hero-section">
+        <!-- Decorative patterns for hero -->
+        <div class="pattern pattern-bl"></div>
+        <div class="pattern pattern-tr"></div>
+        <div class="hero-content">
+          <h1>Vernan is a story about you</h1>
+          <p>Great stories are born when visions are shared. We are here to bring yours to life.</p>
+          <a href="#contact" class="btn primary-btn">Join the Story</a>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="section about-section">
+        <h2>About Us</h2>
+        <p>We are a passionate collective of filmmakers, storytellers and creative technologists.  Our mission is to help you share your vision with the world through compelling visuals and authentic narratives.  With years of experience and an eye for detail, we craft memorable stories that resonate.</p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <span class="stat-number">85+</span>
+            <span class="stat-label">Projects</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">50+</span>
+            <span class="stat-label">Happy Clients</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">10+</span>
+            <span class="stat-label">Years of Experience</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section id="services" class="section services-section">
+        <h2>Our Services</h2>
+        <div class="service-cards">
+          <div class="service-card">
+            <div class="service-image service-film"></div>
+            <h3>Film Production</h3>
+            <p>From concept to final cut, we handle all aspects of film production, delivering cinematic experiences that captivate and inspire.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-image service-branding"></div>
+            <h3>Branding</h3>
+            <p>We craft visual identities and brand stories that differentiate you from the crowd and connect you with your audience.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-image service-creative"></div>
+            <h3>Creative Consultancy</h3>
+            <p>Need fresh ideas? Our creative consultancy helps you explore new directions and bring innovative concepts to life.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portfolio Section -->
+      <section id="portfolio" class="section portfolio-section">
+        <h2>The Highlight Reel</h2>
+        <p class="subtitle">Watch the magic we’ve captured.</p>
+        <div class="reel-container">
+          <!-- decorative camera illustration cropped from Figma -->
+          <div class="camera-icon">
+            <img src="assets/film_camera.png" alt="Film camera illustration">
+          </div>
+          <div class="highlight-strip">
+            <div class="arrow arrow-left" onclick="prevSlide()">&#8249;</div>
+            <div class="slides">
+              <img src="assets/film_slide1.png" class="slide active" alt="Highlight slide 1">
+              <img src="assets/film_slide1.png" class="slide" alt="Highlight slide 2">
+              <img src="assets/film_slide1.png" class="slide" alt="Highlight slide 3">
+            </div>
+            <div class="arrow arrow-right" onclick="nextSlide()">&#8250;</div>
+          </div>
+          <!-- swirling pattern at bottom right of the portfolio section -->
+          <div class="portfolio-pattern pattern-br"></div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section contact-section">
+        <div class="contact-card">
+          <!-- Corner patterns -->
+          <div class="contact-pattern pattern-bl"></div>
+          <div class="contact-pattern pattern-tr"></div>
+          <h2>Join the Story</h2>
+          <p class="contact-tagline">Ready to bring your vision to life? Let’s talk.</p>
+          <div class="contact-content">
+            <div class="contact-left">
+              <p>Whether you have an idea, a question, or simply want to explore how we can work together, send us a message.  Great stories always begin with a good conversation.</p>
+              <div class="circles">
+                <span class="circle circle-1"></span>
+                <span class="circle circle-2"></span>
+                <span class="circle circle-3"></span>
+              </div>
+            </div>
+            <div class="contact-right">
+              <div id="root"></div>
+            </div>
+          </div>
+          <div class="contact-footer">
+            <p>vernan@vernanfilms.co.in | +91 98765 86807</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; <span id="year"></span> V Films. All rights reserved.</p>
+    </footer>
+
+    <!-- Our application script.  This file contains plain JavaScript (no JSX) and depends on React
+         and ReactDOM loaded above. -->
+    <script src="app.js"></script>
+    <!-- Simple slider logic for the highlight reel -->
+    <script>
+      (function() {
+        const slides = document.querySelectorAll('.slides .slide');
+        let currentSlide = 0;
+        function showSlide(index) {
+          slides.forEach((slide, i) => {
+            if (i === index) {
+              slide.classList.add('active');
+            } else {
+              slide.classList.remove('active');
+            }
+          });
+        }
+        window.prevSlide = function() {
+          currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+          showSlide(currentSlide);
+        };
+        window.nextSlide = function() {
+          currentSlide = (currentSlide + 1) % slides.length;
+          showSlide(currentSlide);
+        };
+        // ensure initial slide displayed
+        showSlide(currentSlide);
+      })();
+    </script>
+    <!-- Set the current year in the footer -->
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
